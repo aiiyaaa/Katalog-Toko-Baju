@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    body {
+        @apply bg-paper text-ink;
+    }
+
+    a {
+        @apply transition-colors duration-200 ease-out;
+    }
+
+    h1,
+    h2 {
+        @apply font-serif;
+    }
+
+    button,
+    [role='button'],
+    input[type='submit'],
+    input[type='button'],
+    input[type='reset'],
+    summary,
+    select,
+    label[for] {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 2px solid theme('colors.denim.DEFAULT');
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-md bg-denim px-6 py-3 text-sm font-medium text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-denim-dark hover:shadow-md active:translate-y-0 active:shadow-sm;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center rounded-md border border-sand-dark px-6 py-3 text-sm font-medium text-ink transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-ink hover:bg-sand hover:shadow-sm active:translate-y-0 active:shadow-none;
+    }
+
+    .field-label {
+        @apply mb-1 block text-xs font-medium uppercase tracking-wide text-ink-soft;
+    }
+
+    .field-input {
+        @apply block w-full rounded-md border-sand-dark bg-white px-3 py-2.5 text-sm text-ink transition-shadow duration-200 focus:border-denim focus:ring-denim focus:ring-2;
+    }
+
+    .card-interactive {
+        @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:border-sand-dark hover:shadow-lg;
+    }
+
+    .skeleton {
+        @apply relative overflow-hidden bg-sand;
+    }
+
+    .skeleton::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.55) 50%,
+            transparent 100%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.8s infinite;
+    }
+}
